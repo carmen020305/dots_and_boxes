@@ -13,6 +13,7 @@ class Board extends StatelessWidget {
   final int size;
   final List<List<int>> horizontal;
   final List<List<int>> vertical;
+  final List<List<int>> boxes;
   final void Function(String kind, int row, int col) onLineTap;
 
   const Board({
@@ -20,6 +21,7 @@ class Board extends StatelessWidget {
     required this.size,
     required this.horizontal,
     required this.vertical,
+    required this.boxes,
     required this.onLineTap,
   });
 
@@ -62,6 +64,7 @@ class Board extends StatelessWidget {
                 size: size,
                 horizontal: horizontal,
                 vertical: vertical,
+                boxes: boxes,
               ),
             ),
           );
@@ -75,11 +78,13 @@ class BoardPainter extends CustomPainter {
   final int size;
   final List<List<int>> horizontal;
   final List<List<int>> vertical;
+  final List<List<int>> boxes;
 
   BoardPainter({
     required this.size,
     required this.horizontal,
     required this.vertical,
+    required this.boxes,
   });
 
   @override
@@ -101,6 +106,20 @@ class BoardPainter extends CustomPainter {
         paint.strokeWidth = 7;
       }
       canvas.drawLine(start, end, paint);
+    }
+
+    for (int row = 0; row < size; row++) {
+      for (int col = 0; col < size; col++) {
+        final int owner = boxes[row][col];
+        if (owner != -1) {
+          final Paint boxPaint = Paint();
+          boxPaint.color = playerColors[owner].withAlpha(70);
+          canvas.drawRect(
+            Rect.fromPoints(dot(row, col), dot(row + 1, col + 1)),
+            boxPaint,
+          );
+        }
+      }
     }
 
     for (int row = 0; row <= size; row++) {
