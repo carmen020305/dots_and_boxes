@@ -13,6 +13,7 @@ class StartScreen extends StatefulWidget {
 class _StartScreenState extends State<StartScreen> {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController codeController = TextEditingController();
+  int size = 4;
 
   @override
   void dispose() {
@@ -42,8 +43,24 @@ class _StartScreenState extends State<StartScreen> {
                 ),
               ),
               const SizedBox(height: 12),
+              SegmentedButton<int>(
+                showSelectedIcon: false,
+                segments: const [
+                  ButtonSegment(value: 3, label: Text('3 x 3')),
+                  ButtonSegment(value: 4, label: Text('4 x 4')),
+                  ButtonSegment(value: 5, label: Text('5 x 5')),
+                  ButtonSegment(value: 6, label: Text('6 x 6')),
+                ],
+                selected: {size},
+                onSelectionChanged: (selection) {
+                  setState(() {
+                    size = selection.first;
+                  });
+                },
+              ),
+              const SizedBox(height: 12),
               FilledButton(
-                onPressed: () => cubit.createRoom(nameController.text, 4),
+                onPressed: () => cubit.createRoom(nameController.text, size),
                 child: const Text('Create a room'),
               ),
               const SizedBox(height: 40),

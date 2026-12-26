@@ -23,6 +23,17 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2457C5)),
+          scaffoldBackgroundColor: const Color(0xFFFBF8EF),
+          appBarTheme: const AppBarTheme(
+            backgroundColor: Color(0xFFFBF8EF),
+            centerTitle: true,
+          ),
+          filledButtonTheme: FilledButtonThemeData(
+            style: FilledButton.styleFrom(minimumSize: const Size(200, 52)),
+          ),
+          outlinedButtonTheme: OutlinedButtonThemeData(
+            style: OutlinedButton.styleFrom(minimumSize: const Size(200, 52)),
+          ),
         ),
         home: const HomePage(),
       ),

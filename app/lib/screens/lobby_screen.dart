@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../cubit/game_cubit.dart';
 import '../models/room_info.dart';
 import '../widgets/board.dart';
+import '../widgets/player_card.dart';
 
 class LobbyScreen extends StatelessWidget {
   final RoomInfo room;
@@ -36,9 +37,14 @@ class LobbyScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             for (int i = 0; i < room.players.length; i++)
-              Text(
-                room.players[i].name,
-                style: TextStyle(fontSize: 22, color: playerColors[i]),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: PlayerCard(
+                  player: room.players[i],
+                  color: playerColors[i],
+                  active: i == room.you,
+                  showScore: false,
+                ),
               ),
             const SizedBox(height: 24),
             if (room.players.length < 2)

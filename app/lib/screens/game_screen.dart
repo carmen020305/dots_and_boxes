@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../cubit/game_cubit.dart';
 import '../models/room_info.dart';
 import '../widgets/board.dart';
+import '../widgets/player_card.dart';
 
 class GameScreen extends StatelessWidget {
   final RoomInfo room;
@@ -61,16 +62,16 @@ class GameScreen extends StatelessWidget {
             child: Column(
               children: [
                 Wrap(
-                  spacing: 24,
+                  spacing: 12,
+                  runSpacing: 8,
+                  alignment: WrapAlignment.center,
                   children: [
                     for (int i = 0; i < room.players.length; i++)
-                      Text(
-                        '${room.players[i].name}: ${room.players[i].score}',
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                          color: playerColors[i],
-                        ),
+                      PlayerCard(
+                        player: room.players[i],
+                        color: playerColors[i],
+                        active: !room.finished && i == room.turn,
+                        showScore: true,
                       ),
                   ],
                 ),
@@ -79,12 +80,19 @@ class GameScreen extends StatelessWidget {
                 const SizedBox(height: 12),
                 Expanded(
                   child: Center(
-                    child: Board(
-                      size: room.size,
-                      horizontal: room.horizontal,
-                      vertical: room.vertical,
-                      boxes: room.boxes,
-                      onLineTap: cubit.playLine,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: const Color(0xFFDCE3EC)),
+                      ),
+                      child: Board(
+                        size: room.size,
+                        horizontal: room.horizontal,
+                        vertical: room.vertical,
+                        boxes: room.boxes,
+                        onLineTap: cubit.playLine,
+                      ),
                     ),
                   ),
                 ),
